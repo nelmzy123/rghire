@@ -1,0 +1,22 @@
+<?php
+/*
+ * Copy this file to config.php and fill in your real credentials.
+ * Never commit config.php to version control.
+ */
+
+// SMTP
+define('SMTP_HOST', 'smtp.yourprovider.com');
+define('SMTP_PORT', 587);
+define('SMTP_SECURE', 'tls'); // 'tls' or 'ssl'
+define('SMTP_USER', 'your-email@example.com');
+define('SMTP_PASS', 'your-password');
+define('MAIL_FROM', 'your-email@example.com');
+define('MAIL_FROM_NAME', 'RG Trailer Hire');
+define('RECIPIENT_EMAIL', 'your-email@example.com'); // where enquiries go
+
+// reCAPTCHA
+define('RECAPTCHA_SECRET', 'YOUR_RECAPTCHA_SECRET');
+
+// Site
+define('SITE_URL', 'https://example.com');
+define('SITE_NAME', 'RG Trailer Hire');

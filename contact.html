@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Contact — RG Trailer Hire</title><link href="assets/css/style-1.css" rel="stylesheet"/><script defer="" src="assets/js/main.js"></script></head><body><header class="site-header"><div class="container flex between center"><a class="brand" href="index.html"><img alt="logo" class="logo" decoding="async" loading="lazy" src="assets/images/logo.png"/></a><nav class="nav" id="nav"><a href="index.html#fleet">Home</a><a href="fleet.html">Fleet</a><a href="fleet.html">Fleet</a></nav><button aria-expanded="false" aria-label="Open menu" class="burger" id="burger">☰</button></div></header><main class="section"><div class="container grid-2"><div><h1 class="section-title">Get in touch</h1><p>Questions, bookings, or special requests—send us a message and we’ll respond promptly.</p><form action="send_mail.php" class="form" method="post">
+<label>Item to hire<select id="item-select" name="item"><option>Box Trailer 8x5</option><option>Car Trailer</option><option>Mower/ATV Trailer</option><option>Horse Float</option><option>Zero Turn Club Cadet 48</option><option>Zero Turn Kubota with mulching</option><option>Concrete Saw</option><option>Tractor Slasher with front bucket</option></select></label><label>Name<input name="name" required=""/></label><label>Email<input name="email" required="" type="email"/></label><label>Phone<input name="phone"/></label><label>Message<textarea name="message" required="" rows="5"></textarea></label><button class="btn btn-accent" type="submit">Send</button></form></div><aside class="contact-aside"><h3>Details</h3><ul><li><strong>Email:</strong> info@example.com</li><li><strong>Phone:</strong> 04xx xxx xxx</li><li><strong>Hours:</strong> 7am–6pm, 7 days</li></ul><p class="muted">After‑hours pickup/return available by arrangement.</p></aside></div></main><footer class="site-footer"><div class="container legal">© RG Trailer Hire</div></footer><script>
+(function(){
+  function getParam(n){ try { return new URLSearchParams(window.location.search).get(n) || ""; } catch(e){ return ""; } }
+  var item = getParam("item");
+  var type = getParam("type");
+  function setVal(name, val){
+    if(!name || !val) return;
+    var el = document.querySelector('[name="'+name+'"]');
+    if(!el) return;
+    if(el.tagName === "SELECT"){
+      var found = false;
+      var target = (val||"").trim().toLowerCase();
+      for (var i=0;i<el.options.length;i++){
+        var opt = el.options[i];
+        var txt = (opt.text||"").trim().toLowerCase();
+        var v = (opt.value||"").trim().toLowerCase();
+        if (txt === target || v === target){
+          el.selectedIndex = i;
+          found = true;
+          break;
+        }
+      }
+      if(!found){
+        var opt = document.createElement("option");
+        opt.value = val;
+        opt.text = val;
+        el.appendChild(opt);
+        el.value = val;
+      }
+    } else {
+      el.value = val;
+    }
+  }
+  setVal("item", item);
+  setVal("machinery", item);
+  setVal("machinery_type", type);
+  setVal("type", type);
+})();</script></body></html>

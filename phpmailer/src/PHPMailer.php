@@ -1,0 +1,1 @@
+<?php namespace PHPMailer\PHPMailer; class PHPMailer { public function isSMTP(){} public function setFrom(){} public function addAddress(){} public function isHTML(){} public function send(){} } ?>
